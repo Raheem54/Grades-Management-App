@@ -36,5 +36,5 @@ return [
     */
 
     'request_timeout' => env('GEMINI_REQUEST_TIMEOUT', 30),
-    'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+    'model' => env('GEMINI_MODEL', 'gemini-3.5-flash'),
 ];

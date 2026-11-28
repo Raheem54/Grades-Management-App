@@ -22,8 +22,14 @@ class DegreeController extends Controller
         return view("admin.grades.create")->with($data);
     }
     public function storeGemini(PDFFileRequest $request,DegreesOCRInterface $Degrees){
-        $Degrees->getDegrees($request);
-        return redirect("dashboard/degrees");
+        try {
+            $Degrees->getDegrees($request);
+            return redirect("dashboard/degrees");
+        } catch (\Throwable $th) {
+            return redirect()->back()->withErrors([
+                'error' => $th->getMessage()
+            ]);
+        }
     }
     public function storePrompt(promptRequest $request,DegreesOCRInterface $Degrees){
         $Degrees->getDegrees($request);
